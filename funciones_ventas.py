@@ -29,6 +29,8 @@ def seleccionar_metodo_pago():
         if metodo_pago not in ["1", "2"]:
             print("Opción inválida. Seleccione 1 o 2.")
     return metodo_pago
+        #fin-if
+    #fin-while
 
 def calcular_totales(subtotal, metodo_pago):
     """Calcula IVA, descuento y total final."""

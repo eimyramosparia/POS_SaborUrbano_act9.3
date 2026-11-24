@@ -1,11 +1,16 @@
 # ==========================================
 # 3. PROGRAMA PRINCIPAL MAIN_2.PY
 # ==========================================
+from funciones_bd           
+
+from funciones_db import cargar_monto_diario, inicializar_bd
 from funciones_interfaz import *
+
 from funciones_ventas import *
 def iniciar_caja():
-    monto_total_diario = 0.0
+    monto_total_diario = cargar_monto_diario()
     caja_abierta = True
+inicializar_bd()
 
     while caja_abierta:
         opcion = mostrar_menu()
