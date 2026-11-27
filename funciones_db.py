@@ -1,6 +1,8 @@
 # ==========================================
 # 3. MÓDULO DE PERSISTENCIA CON SQLITE (funciones_bd.py)
 # ==========================================
+
+
 import sqlite3
 from datetime import date
 from tkinter import INSERT
@@ -17,8 +19,8 @@ def inicializar_bd():
     cursor = conexion.cursor()
     
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS resumen_diario (
-            "fecha" TEXT PRIMARY KEY,
+        CREATE TABLE IF NOT EXISTS resumen_diario (   
+            "fecha" TEXT PRIMARY KEY
             "monto_total" REAL
             PRIMARY KEY("fecha") 
     """)
@@ -40,10 +42,9 @@ def cargar_monto_diario():
     if fila is not None:
         monto = fila[0]
     else:
-        
-        cursor.execute("INSERT INTO resumen_diario (fecha, monto_total) VALUES (?, ?)", (hoy, 0.0))
-        conexion.commit()
         monto = 0.0
+        cursor.execute("INSERT INTO resumen_diario (fecha, monto_total) VALUES (?, ?)", (hoy,monto))
+        conexion.commit()
         
     conexion.close()
     return monto
